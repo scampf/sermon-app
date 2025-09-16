@@ -12,29 +12,34 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 
-    <!-- Babel (so JSX works in browser) -->
+    <!-- Babel (lets us use JSX directly in browser) -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   </head>
   <body class="bg-gray-100">
     <div id="root"></div>
 
     <script type="text/babel" data-presets="react">
-      const { useEffect, useMemo, useRef, useState } = React;
+      const { useState } = React;
 
+      // Simple unique ID
       const uid = () => Math.random().toString(36).slice(2, 9);
-      const STORAGE_KEY = "sermon_app.v3";
 
       function SermonApp() {
         const [sermons, setSermons] = useState([
-          { id: uid(), title: "Faith and Patience", sections: [{ id: uid(), title: "Intro", minutes: 3, text: "Opening scripture and welcome..." }] },
-          { id: uid(), title: "Love Thy Neighbor", sections: [{ id: uid(), title: "Intro", minutes: 3, text: "Introduction and context..." }] },
+          { id: uid(), title: "Faith and Patience", sections: [
+            { id: uid(), title: "Intro", text: "Introduction to Faith and Patience" }
+          ]},
+          { id: uid(), title: "Love Thy Neighbor", sections: [
+            { id: uid(), title: "Intro", text: "Introduction to Love Thy Neighbor" }
+          ]}
         ]);
 
         const [activeSermon, setActiveSermon] = useState(null);
 
         return (
-          <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6 gap-4">
+          <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6 gap-6">
             <h1 className="text-2xl font-bold">Sermon Organizer</h1>
+
             {!activeSermon ? (
               <div className="grid gap-3">
                 {sermons.map(s => (
@@ -48,8 +53,8 @@
                 ))}
               </div>
             ) : (
-              <div className="bg-white p-6 rounded-xl shadow">
-                <h2 className="text-xl font-semibold mb-3">{activeSermon.title}</h2>
+              <div className="bg-white p-6 rounded-xl shadow max-w-lg w-full">
+                <h2 className="text-xl font-semibold mb-4">{activeSermon.title}</h2>
                 {activeSermon.sections.map(sec => (
                   <div key={sec.id} className="mb-4">
                     <h3 className="font-semibold">{sec.title}</h3>
