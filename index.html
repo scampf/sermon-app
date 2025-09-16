@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sermon Organizer</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React + ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel (so JSX works in browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-gray-100">
+    <div id="root"></div>
+
+    <script type="text/babel" data-presets="react">
+      const { useEffect, useMemo, useRef, useState } = React;
+
+      const uid = () => Math.random().toString(36).slice(2, 9);
+      const STORAGE_KEY = "sermon_app.v3";
+
+      function SermonApp() {
+        const [sermons, setSermons] = useState([
+          { id: uid(), title: "Faith and Patience", sections: [{ id: uid(), title: "Intro", minutes: 3, text: "Opening scripture and welcome..." }] },
+          { id: uid(), title: "Love Thy Neighbor", sections: [{ id: uid(), title: "Intro", minutes: 3, text: "Introduction and context..." }] },
+        ]);
+
+        const [activeSermon, setActiveSermon] = useState(null);
+
+        return (
+          <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6 gap-4">
+            <h1 className="text-2xl font-bold">Sermon Organizer</h1>
+            {!activeSermon ? (
+              <div className="grid gap-3">
+                {sermons.map(s => (
+                  <button
+                    key={s.id}
+                    onClick={() => setActiveSermon(s)}
+                    className="bg-white rounded-xl shadow p-4 hover:bg-gray-50"
+                  >
+                    {s.title}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="bg-white p-6 rounded-xl shadow">
+                <h2 className="text-xl font-semibold mb-3">{activeSermon.title}</h2>
+                {activeSermon.sections.map(sec => (
+                  <div key={sec.id} className="mb-4">
+                    <h3 className="font-semibold">{sec.title}</h3>
+                    <p className="text-gray-700">{sec.text}</p>
+                  </div>
+                ))}
+                <button
+                  onClick={() => setActiveSermon(null)}
+                  className="bg-gray-500 text-white px-3 py-2 rounded-lg"
+                >
+                  Back
+                </button>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<SermonApp />);
+    </script>
+  </body>
+</html>
